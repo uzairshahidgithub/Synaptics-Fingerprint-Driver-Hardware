@@ -44,7 +44,7 @@ Any Linux laptop carrying one of these Synaptics or Validity USB IDs shares the 
 | `06CB:00B7` | Synaptics Validity `0x0d51` / `0x0969` (`57K0`) | HP EliteBook 850 G6, 840 G6, ZBook G6 | Supported (tested on `06CB:00B7`) |
 | `06CB:009A` | Synaptics Validity VFS7552 (`blobs_9a`) | Lenovo ThinkPad T470, T480, X1 Carbon | Supported (TLS 1.2 + capture) |
 | `138A:00AB` | Validity `0x0d51` / `0x0969` | HP EliteBook 840 G5, ZBook G5 | Supported (TLS 1.2 + capture) |
-| `138A:0090`, `0097`, `009D` | Validity VFS7500 / VFS7552 | ThinkPad T460/T470, Dell Latitude, HP G4/G5 | Supported (TLS 1.2 + capture) |
+| `138A:0090`, `0097`, `009D` | Validity VFS7500 / VFS7552 | ThinkPad T460/T470, ThinkPad X380 Yoga, Dell Latitude, HP G4/G5 | Supported (TLS 1.2 + capture; tested on `138A:009D`) |
 | `06CB:00C0`, `06CB:00D8` | Synaptics FS7600 Tudor (`sp154167.exe`) | HP EliteBook 840 G8 | Probe only (capture unsupported) |
 | `06CB:00C4`, `00DF`, `00E9`, `00F0`, `0103`, `0104`, `0106` | Standard FS7600 Tudor | Newer Synaptics Tudor laptops | Fallback (defers to upstream `libfprint`) |
 
@@ -86,7 +86,7 @@ Installing replaces the older standalone `libfprint-2-tod1-synaptics-hp`, `open-
 * **HP EliteBook 840 G8 (`06CB:00C0`, `06CB:00D8`)**: Detected and probed only. The host-bound TLS pairing certificates needed for capture are not provisioned, so enrollment and verification do not run on those IDs.
 * **Standard `fprintd` API limits**: The GTK4 app listens to `fprintd` contact, retry, and stage signals; it never accesses raw fingerprint images or touch coordinates.
 * **GNOME Settings coexistence**: Upstream GNOME Settings has no per-panel switch to hide only fingerprint enrollment. Both the GTK4 app and GNOME Settings share the same `fprintd` store.
-* **Latest `2.9.7` flash recovery**: Compiles cleanly, passes all unit checks (`4/4` driver protocol, `1/1` app status), and packages into `.deb`/`.rpm`, while the guarded empty-store partition rebuild in `2.9.7` still needs an on-device laptop run after installing.
+* **Latest `2.9.7` flash recovery**: Compiles cleanly, passes all unit checks (`5/5` driver protocol, `1/1` app status), and packages into `.deb`/`.rpm`, while the guarded empty-store partition rebuild in `2.9.7` still needs an on-device laptop run after installing.
 * **Supported Linux targets**: Pre-built binaries target Ubuntu `26.04` (`amd64`) and compatible Fedora `x86_64` releases with GTK `4.12+` and Libadwaita `1.5+`. Other distributions can compile from source.
 
 ## License & Community

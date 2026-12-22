@@ -58,7 +58,7 @@ This rebuilds `fingerprint-driver-hardware_<version>-1_amd64.deb` and `fingerpri
 | Check | Result | Notes |
 |---|---|---|
 | Driver compile (`-Wall -Wextra -Werror`) | Passed | All driver targets compiled cleanly |
-| Driver protocol tests | Passed (`4 / 4`) | Tables, TLS PRF/cert, SID/finger mapping, TOD ABI export |
+| Driver protocol tests | Passed (`5 / 5`) | Tables, TLS PRF/cert, SID/finger mapping, glow command payloads, TOD ABI export |
 | GTK4/Libadwaita app compile | Passed | App binary and status helper test target compiled |
 | App status tests | Passed (`1 / 1`) | Error guidance and status string verification |
 | `.deb` & `.rpm` packaging | Passed | Driver, app, udev rules, systemd drop-in & icons bundled |
